@@ -13,11 +13,11 @@ typedef struct vector vector;
 #define VECTOR_ERROR_ALLOC -2
 
 //创建与销毁
-vector * vector_create(size_t elem_size,size_t initial_capacity);
-void * vector_destory(vector* v);
+vector * vector_create(size_t elem_size,size_t initial_capacity);//申请两块内存
+void vector_destroy(vector* v);//安全释放
 
 //核心操作
-int vector_push_back(vector*v,const void*element);
+int vector_push_back(vector*v,const void*element);//扩容并向数组填入元素
 void* vector_get(vector*v,size_t index);
 size_t vector_size(const vector*v);
 
